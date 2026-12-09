@@ -1,0 +1,7 @@
+# Vercel only builds the website. The API runs on Cloudflare Workers
+# (see wrangler.toml and .github/workflows/deploy-api.yml).
+api
+worker
+test
+extension
+wrangler.toml
