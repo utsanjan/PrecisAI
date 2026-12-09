@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>PrecisAI</title>
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon-32.png" alt="" />
+      <strong>Precis<span class="accent">AI</span></strong>
+    </header>
+
+    <p id="page-title" class="page-title"></p>
+
+    <div class="row">
+      <select id="style" aria-label="Summary style">
+        <option value="tldr">TL;DR</option>
+        <option value="bullets" selected>Bullet points</option>
+        <option value="takeaways">Key takeaways</option>
+        <option value="detailed">Detailed</option>
+      </select>
+      <select id="language" aria-label="Language"></select>
+    </div>
+
+    <button id="summarize" class="primary">Summarize this page</button>
+
+    <div id="status" class="status" role="status"></div>
+    <div id="summary" class="summary" hidden></div>
+
+    <div class="row footer">
+      <button id="copy" class="link" hidden>Copy</button>
+      <button id="open" class="link">Open in PrecisAI ↗</button>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

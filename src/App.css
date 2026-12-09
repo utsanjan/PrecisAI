@@ -60,11 +60,11 @@
 }
 
 .github_btn {
-  @apply rounded-l-full border border-white bg-[#414E5Be2] py-1.5 px-5 text-sm text-white transition-all hover:bg-[#8b8a8a] hover:border-[#fff] hover:text-black;
+  @apply flex items-center gap-2 rounded-l-full border border-r-0 border-white/80 bg-[#414E5Be2] py-1.5 pl-4 pr-4 text-sm font-satoshi font-bold text-white transition-all hover:bg-[#8b8a8a] hover:text-black;
 }
 
 .sponsor_btn {
-  @apply rounded-r-full border border-white bg-[#db61a2e2] py-1.5 px-4 text-sm text-white transition-all hover:bg-[#9c4674e2] hover:border-[#fff] hover:text-black;
+  @apply flex items-center rounded-r-full border border-white/80 bg-[#db61a2e2] py-1.5 pl-3 pr-4 text-white transition-all hover:bg-[#9c4674e2] hover:text-[#ffd6ec];
 }
 
 .head_text {
@@ -101,6 +101,200 @@
 
 .summary_box {
   @apply rounded-xl border-gray-100 bg-white/80 shadow-[inset_10px_-50px_94px_0_rgb(209,213,218)] backdrop-blur p-4;
+}
+
+.submit_btn:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* --- Composer --- */
+
+.tab_btn {
+  @apply flex items-center gap-1.5 rounded-full border border-white/60 bg-[#414E5Be2] py-1.5 px-4 text-sm font-satoshi font-medium text-white transition-all hover:bg-[#8b8a8a] hover:text-black;
+}
+
+.tab_btn_active {
+  @apply bg-white/90 text-gray-800 border-white hover:bg-white;
+}
+
+.text_input {
+  @apply block w-full rounded-md border border-gray-200 bg-white/80 py-2.5 px-3 text-sm shadow-lg font-satoshi font-medium text-gray-800 focus:border-white focus:outline-none focus:ring-0;
+}
+
+.drop_zone {
+  @apply flex flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-gray-300 bg-white/80 py-8 px-4 shadow-lg cursor-pointer transition-all hover:bg-white/90 focus:outline-none focus:border-orange-500;
+}
+
+.options_bar {
+  @apply flex flex-wrap items-center justify-between gap-2;
+}
+
+.chip {
+  @apply rounded-full border border-gray-200 bg-white/70 py-1 px-3 text-xs font-satoshi font-semibold text-gray-700 transition-all hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.chip_active {
+  @apply bg-gradient-to-r from-amber-500 via-orange-600 to-yellow-500 border-orange-400 text-white hover:bg-none hover:brightness-110;
+}
+
+.select_input {
+  @apply rounded-full border border-gray-200 bg-white/80 py-1 pl-3 pr-7 text-xs font-satoshi font-semibold text-gray-700 shadow focus:outline-none focus:border-white;
+}
+
+.primary_btn {
+  @apply self-stretch rounded-md bg-gradient-to-r from-amber-500 via-orange-600 to-yellow-500 py-2.5 font-satoshi font-bold text-white shadow-lg transition-all hover:brightness-110 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.install_btn {
+  @apply whitespace-nowrap font-satoshi font-bold rounded-full border border-white bg-gradient-to-r from-amber-500 via-orange-600 to-yellow-500 py-1.5 px-4 text-sm text-white transition-all hover:brightness-110;
+}
+
+/* --- Results --- */
+
+.action_btn {
+  @apply w-8 h-8 rounded-full bg-white/80 border border-gray-200 text-gray-700 shadow flex justify-center items-center transition-all hover:bg-white hover:text-black;
+}
+
+.action_btn_active {
+  @apply bg-gradient-to-r from-blue-500 to-cyan-400 text-white border-blue-400;
+}
+
+.badge {
+  @apply rounded-full bg-gray-200/80 px-2 py-0.5 text-[11px] font-semibold text-gray-700;
+}
+
+.cursor_blink {
+  @apply inline-block w-2 h-4 align-middle bg-gray-600 ml-0.5 animate-pulse;
+}
+
+.md h3 {
+  @apply font-satoshi font-bold text-gray-800 text-base mt-3 mb-1 first:mt-0;
+}
+
+.md p {
+  @apply mb-2 last:mb-0 leading-relaxed;
+}
+
+.md ul {
+  @apply list-disc pl-5 mb-2 space-y-1;
+}
+
+.md ol {
+  @apply list-decimal pl-5 mb-2 space-y-1;
+}
+
+.md li::marker {
+  @apply text-orange-600;
+}
+
+.md strong {
+  @apply text-gray-900;
+}
+
+.md_code {
+  @apply rounded bg-gray-200 px-1 text-[0.85em];
+}
+
+/* --- Q&A --- */
+
+.chat_user {
+  @apply self-end max-w-[85%] rounded-xl rounded-br-sm bg-gradient-to-r from-blue-500 to-cyan-400 px-3 py-2 text-sm font-satoshi font-medium text-white shadow;
+}
+
+.chat_ai {
+  @apply self-start max-w-[95%] rounded-xl rounded-bl-sm bg-white/80 border border-gray-200 px-3 py-2 text-sm font-inter text-gray-700 shadow backdrop-blur;
+}
+
+/* --- Citations --- */
+
+.cite_badge {
+  @apply inline-flex items-center justify-center min-w-[1.25rem] h-[1.1rem] px-1 ml-1 align-[0.1em] rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold font-inter leading-none transition-all hover:bg-blue-600 hover:text-white;
+}
+
+.cite_badge_active {
+  @apply bg-blue-600 text-white;
+}
+
+.source_panel {
+  @apply mt-3 rounded-lg border border-blue-200 bg-blue-50/90 p-3 text-left font-inter;
+}
+
+/* --- Examples, toasts, dialog --- */
+
+.example_btn {
+  @apply rounded-full border border-white/50 bg-white/10 py-1.5 px-3.5 text-xs font-satoshi font-semibold text-gray-200 backdrop-blur transition-all hover:bg-white/90 hover:text-gray-800;
+}
+
+.example_label {
+  @apply text-gray-400;
+}
+
+.example_btn:hover .example_label {
+  @apply text-gray-500;
+}
+
+.toast_stack {
+  @apply fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 w-[calc(100%-2rem)] max-w-sm pointer-events-none;
+}
+
+.toast {
+  @apply pointer-events-auto flex items-center justify-between gap-4 w-full rounded-xl border border-white/10 bg-[#262626]/95 px-4 py-2.5 text-sm font-satoshi font-medium text-gray-100 shadow-2xl backdrop-blur;
+  animation: toast-in 180ms ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.privacy_dialog {
+  @apply w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-gray-200 bg-white/95 p-0 shadow-2xl backdrop-blur;
+}
+
+.privacy_dialog::backdrop {
+  background: rgba(10, 10, 10, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+/* --- Accessibility --- */
+
+:focus-visible {
+  outline: 2px solid #fb923c !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Print / Save as PDF: only the summary --- */
+
+@media print {
+  body {
+    background: #fff !important;
+    animation: none !important;
+  }
+  .main,
+  .preloader,
+  .no_print {
+    display: none !important;
+  }
+  .app {
+    padding: 0 !important;
+  }
+  .summary_box {
+    box-shadow: none !important;
+    border: 1px solid #ddd;
+  }
+  .print_area h2 {
+    color: #111 !important;
+  }
 }
 
 /* Preloader Animation */
