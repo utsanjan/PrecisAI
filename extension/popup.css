@@ -32,7 +32,7 @@ header img { width: 24px; height: 24px; border-radius: 6px; }
 select {
   flex: 1;
   padding: 6px 8px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid #e5e7eb;
   background: rgba(255, 255, 255, 0.85);
   color: #374151;

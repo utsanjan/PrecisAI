@@ -60,11 +60,11 @@
 }
 
 .github_btn {
-  @apply flex items-center gap-2 rounded-l-full border border-r-0 border-white/80 bg-[#414E5Be2] py-1.5 pl-4 pr-4 text-sm font-satoshi font-bold text-white transition-all hover:bg-[#8b8a8a] hover:text-black;
+  @apply flex items-center gap-2 rounded-l-lg border border-r-0 border-white/80 bg-[#414E5Be2] py-1.5 pl-4 pr-4 text-sm font-satoshi font-bold text-white transition-all hover:bg-[#8b8a8a] hover:text-black;
 }
 
 .sponsor_btn {
-  @apply flex items-center rounded-r-full border border-white/80 bg-[#db61a2e2] py-1.5 pl-3 pr-4 text-white transition-all hover:bg-[#9c4674e2] hover:text-[#ffd6ec];
+  @apply flex items-center rounded-r-lg border border-white/80 bg-[#db61a2e2] py-1.5 px-3 text-white transition-all hover:bg-[#9c4674e2] hover:text-[#ffd6ec];
 }
 
 .head_text {
@@ -92,7 +92,7 @@
 }
 
 .copy_btn {
-  @apply w-7 h-7 rounded-full bg-white/10 shadow-[inset_10px_-50px_94px_0_rgb(199,199,199,0.2)] backdrop-blur flex justify-center items-center cursor-pointer;
+  @apply w-7 h-7 rounded-lg bg-white/10 shadow-[inset_10px_-50px_94px_0_rgb(199,199,199,0.2)] backdrop-blur flex justify-center items-center cursor-pointer;
 }
 
 .blue_gradient {
@@ -110,7 +110,7 @@
 /* --- Composer --- */
 
 .tab_btn {
-  @apply flex items-center gap-1.5 rounded-full border border-white/60 bg-[#414E5Be2] py-1.5 px-4 text-sm font-satoshi font-medium text-white transition-all hover:bg-[#8b8a8a] hover:text-black;
+  @apply flex items-center gap-1.5 rounded-lg border border-white/60 bg-[#414E5Be2] py-1.5 px-4 text-sm font-satoshi font-medium text-white transition-all hover:bg-[#8b8a8a] hover:text-black;
 }
 
 .tab_btn_active {
@@ -130,7 +130,7 @@
 }
 
 .chip {
-  @apply rounded-full border border-gray-200 bg-white/70 py-1 px-3 text-xs font-satoshi font-semibold text-gray-700 transition-all hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply rounded-lg border border-gray-200 bg-white/70 py-1 px-3 text-xs font-satoshi font-semibold text-gray-700 transition-all hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed;
 }
 
 .chip_active {
@@ -138,7 +138,7 @@
 }
 
 .select_input {
-  @apply rounded-full border border-gray-200 bg-white/80 py-1 pl-3 pr-7 text-xs font-satoshi font-semibold text-gray-700 shadow focus:outline-none focus:border-white;
+  @apply rounded-lg border border-gray-200 bg-white/80 py-1 pl-3 pr-7 text-xs font-satoshi font-semibold text-gray-700 shadow focus:outline-none focus:border-white;
 }
 
 .primary_btn {
@@ -146,13 +146,13 @@
 }
 
 .install_btn {
-  @apply whitespace-nowrap font-satoshi font-bold rounded-full border border-white bg-gradient-to-r from-amber-500 via-orange-600 to-yellow-500 py-1.5 px-4 text-sm text-white transition-all hover:brightness-110;
+  @apply whitespace-nowrap font-satoshi font-bold rounded-lg border border-white bg-gradient-to-r from-amber-500 via-orange-600 to-yellow-500 py-1.5 px-4 text-sm text-white transition-all hover:brightness-110;
 }
 
 /* --- Results --- */
 
 .action_btn {
-  @apply w-8 h-8 rounded-full bg-white/80 border border-gray-200 text-gray-700 shadow flex justify-center items-center transition-all hover:bg-white hover:text-black;
+  @apply w-8 h-8 rounded-lg bg-white/80 border border-gray-200 text-gray-700 shadow flex justify-center items-center transition-all hover:bg-white hover:text-black;
 }
 
 .action_btn_active {
@@ -160,7 +160,7 @@
 }
 
 .badge {
-  @apply rounded-full bg-gray-200/80 px-2 py-0.5 text-[11px] font-semibold text-gray-700;
+  @apply rounded-md bg-gray-200/80 px-2 py-0.5 text-[11px] font-semibold text-gray-700;
 }
 
 .cursor_blink {
@@ -208,7 +208,7 @@
 /* --- Citations --- */
 
 .cite_badge {
-  @apply inline-flex items-center justify-center min-w-[1.25rem] h-[1.1rem] px-1 ml-1 align-[0.1em] rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold font-inter leading-none transition-all hover:bg-blue-600 hover:text-white;
+  @apply inline-flex items-center justify-center min-w-[1.25rem] h-[1.1rem] px-1 ml-1 align-[0.1em] rounded-md bg-blue-100 text-blue-700 text-[10px] font-bold font-inter leading-none transition-all hover:bg-blue-600 hover:text-white;
 }
 
 .cite_badge_active {
@@ -222,7 +222,7 @@
 /* --- Examples, toasts, dialog --- */
 
 .example_btn {
-  @apply rounded-full border border-white/50 bg-white/10 py-1.5 px-3.5 text-xs font-satoshi font-semibold text-gray-200 backdrop-blur transition-all hover:bg-white/90 hover:text-gray-800;
+  @apply rounded-lg border border-white/50 bg-white/10 py-1.5 px-3.5 text-xs font-satoshi font-semibold text-gray-200 backdrop-blur transition-all hover:bg-white/90 hover:text-gray-800;
 }
 
 .example_label {
