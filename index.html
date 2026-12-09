@@ -6,9 +6,26 @@
     <link rel="stylesheet" type="text/css" href="./src/App.css" />
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,900,700,500,300,400&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Summarize articles, YouTube videos, PDFs and any text in seconds. Pick a style and language, ask follow-up questions, listen, export and share." />
+    <meta name="theme-color" content="#1A1A1A" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="canonical" href="https://precisai.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PrecisAI" />
+    <meta property="og:title" content="PrecisAI – Summarize articles, videos and PDFs" />
+    <meta property="og:description" content="Turn articles, YouTube videos, PDFs and any text into clear, source-linked summaries in seconds. Free." />
+    <meta property="og:url" content="https://precisai.vercel.app/" />
+    <meta property="og:image" content="https://precisai.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PrecisAI – Summarize articles, videos and PDFs" />
+    <meta name="twitter:description" content="Turn articles, YouTube videos, PDFs and any text into clear, source-linked summaries in seconds." />
+    <meta name="twitter:image" content="https://precisai.vercel.app/og.png" />
     <meta name="google-site-verification" content="-Xkd4b9Q4vKDkFfTEsaeJ4kBDpZhvfvm-Yv82lAfjYU" />
-    <title>PrecisAI</title>
+    <title>PrecisAI – Summarize Anything</title>
   </head>
   <body>
   <div class="preloader">
@@ -21,13 +38,8 @@
   <div id="root"></div>
     <script>
       const preloader = document.querySelector(".preloader");
-      const preloaderDuration = 500;
-      const hidePreloader = () => {
-          setTimeout(() => {
-              preloader.classList.add("hide");
-          }, preloaderDuration);
-      }
-      window.addEventListener("load", hidePreloader);
+      // Fallback: the app hides this as soon as it renders (see src/main.jsx).
+      window.addEventListener("load", () => preloader.classList.add("hide"));
     </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>

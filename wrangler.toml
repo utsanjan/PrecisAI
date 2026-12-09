@@ -1,0 +1,14 @@
+# Cloudflare Worker for the PrecisAI API. Deployed by .github/workflows/deploy-api.yml,
+# which also uploads the API keys from GitHub secrets. See README → Deployment.
+name = "precisai-api"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+# Websites allowed to call this API from a browser (comma-separated).
+ALLOWED_ORIGINS = "https://precisai.vercel.app,http://localhost:5173"
+
+[observability]
+enabled = true
