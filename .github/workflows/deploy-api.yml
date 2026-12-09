@@ -1,0 +1,86 @@
+name: Deploy API
+
+# Deploys the API (worker/ + api/ + shared/) to Cloudflare Workers and uploads
+# the API keys from this repository's GitHub secrets. The website itself is
+# deployed by Vercel as before.
+#
+# One-time setup: add these repository secrets (Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID   (required)
+#   GROQ_API_KEY, OPENROUTER_API_KEY, ZAI_API_KEY (at least one)
+#   SUPADATA_API_KEY, JINA_API_KEY, UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN (optional)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "api/**"
+      - "shared/**"
+      - "worker/**"
+      - "wrangler.toml"
+      - ".github/workflows/deploy-api.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check Cloudflare credentials
+        id: check
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Skipping API deploy: add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets (see README → Deployment)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: 22
+
+      - name: Deploy Worker
+        if: steps.check.outputs.ready == 'true'
+        run: npx --yes wrangler@4 deploy
+
+      - name: Upload API keys from GitHub secrets
+        if: steps.check.outputs.ready == 'true'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
+          OPENROUTER_MODEL: ${{ secrets.OPENROUTER_MODEL }}
+          ZAI_MODEL: ${{ secrets.ZAI_MODEL }}
+          ZAI_BASE_URL: ${{ secrets.ZAI_BASE_URL }}
+        run: |
+          node -e '
+            const names = ["GROQ_API_KEY","OPENROUTER_API_KEY","ZAI_API_KEY","SUPADATA_API_KEY","JINA_API_KEY",
+              "UPSTASH_REDIS_REST_URL","UPSTASH_REDIS_REST_TOKEN","GROQ_MODEL","OPENROUTER_MODEL","ZAI_MODEL","ZAI_BASE_URL"];
+            const out = Object.fromEntries(names.filter((n) => process.env[n]).map((n) => [n, process.env[n]]));
+            if (!["GROQ_API_KEY","OPENROUTER_API_KEY","ZAI_API_KEY"].some((n) => out[n])) {
+              console.error("::error::Add at least one AI key (GROQ_API_KEY, OPENROUTER_API_KEY or ZAI_API_KEY) as a repository secret.");
+              process.exit(1);
+            }
+            require("fs").writeFileSync("secrets.json", JSON.stringify(out));
+            console.log("Uploading:", Object.keys(out).join(", "));
+          '
+          npx --yes wrangler@4 secret bulk secrets.json
+          rm -f secrets.json
