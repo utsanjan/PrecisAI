@@ -12,8 +12,9 @@
 Articles, YouTube videos, PDFs, or any text, turned into clear summaries in seconds.<br>
 Pick a style and language, then ask follow-up questions, listen, export, or share.
 
----
 </div>
+
+---
 
 ## 🚀 Get started
 
