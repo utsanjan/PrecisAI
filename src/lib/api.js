@@ -1,9 +1,11 @@
 // Client for the PrecisAI API.
-// In development the API runs inside the Vite dev server (same origin). In
-// production it runs on Cloudflare Workers: set VITE_API_BASE in .env.production.
-export const API_BASE = String(import.meta.env?.VITE_API_BASE || "").replace(/\/$/, "");
+// In development the API runs inside the Vite dev server (same origin). Production
+// builds use the Cloudflare Worker below; set VITE_API_BASE to point a build elsewhere.
+const PRODUCTION_API = "https://precisai-api.utsanjan.workers.dev";
+const env = import.meta.env || {};
+export const API_BASE = String(env.VITE_API_BASE || (env.PROD ? PRODUCTION_API : "")).replace(/\/$/, "");
 
-const NOT_CONNECTED = "The PrecisAI API isn't connected yet. Set VITE_API_BASE in .env.production (see README → Deployment).";
+const NOT_CONNECTED = "The PrecisAI API isn't reachable. Check that the API is running.";
 
 async function errorFrom(res) {
   const data = await res.json().catch(() => ({}));
