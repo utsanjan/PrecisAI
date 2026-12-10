@@ -1,6 +1,12 @@
 # Developing PrecisAI
 
-How to run, test and deploy PrecisAI yourself. For how to use the app, see the [README](README.md).
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev/)
+[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-F38020?style=flat&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/)
+
+How to run, test, and deploy PrecisAI yourself. For how to use the app, see the [README](README.md).
 
 ## 🔧 Running locally
 
@@ -82,7 +88,7 @@ GitHub Actions runs all three on every push and pull request.
 | Technology | Role |
 |---|---|
 | **React + Vite + Tailwind CSS** | The interface |
-| **Cloudflare Workers** (`api/`, `worker/`) | Article reading, AI calls, caching and rate limiting. Keys come from GitHub secrets |
+| **Cloudflare Workers** (`api/`, `worker/`) | Article reading, AI calls, caching, and rate limiting. Keys come from GitHub secrets |
 | **Vercel** | Hosts the website |
 | **Groq, OpenRouter and Z.ai** | Free open models (GPT-OSS, Nemotron, Gemma, GLM) |
 | **Jina Reader** | Turns web pages and PDFs into clean text |
