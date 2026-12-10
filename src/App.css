@@ -2,6 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Page background: a 50×50 tile that scrolls diagonally forever. */
+@keyframes bg-scrolling-reverse {
+  100% { background-position: 50px 50px; }
+}
+
+body {
+  color: #101010;
+  font: 400 16px/1.5 exo, ubuntu, "segoe ui", helvetica, arial, sans-serif;
+  text-align: center;
+  background: url("/bg-tile.png") repeat 0 0;
+  animation: bg-scrolling-reverse 0.92s linear infinite;
+}
+
 .main {
   width: 100vw;
   min-height: 100vh;

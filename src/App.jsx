@@ -1,5 +1,4 @@
 import "./App.css";
-import "./App.scss";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Hero, Composer, Result, Chat, History, Footer, PrivacyDialog, ToastProvider } from "./components";
